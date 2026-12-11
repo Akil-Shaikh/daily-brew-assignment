@@ -1,0 +1,6 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-11-27T09:15:00,email,"Still waiting for an update on my recent order",open
+T504,9876500022,2026-11-27T14:20:00,whatsapp,"Tracking says delivered but I want to confirm who received it",open
+T505,9876500022,2026-11-19T10:00:00,email,"Address update request",closed

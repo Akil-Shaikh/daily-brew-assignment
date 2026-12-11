@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Daily Brew Support{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Support Dashboard</h1>
+    <p class="subtitle">Track customer orders, spot delayed shipments, and prepare ticket replies.</p>
+  </div>
+  <form action="{{ url_for('search') }}" method="get" class="quick-search" role="search">
+    <input type="text" name="q" placeholder="Search phone, order ID, or AWB..." aria-label="Search orders">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</section>
+
+<section class="stats-grid" aria-label="Summary metrics">
+  <div class="stat-card">
+    <span class="stat-label">Total Orders</span>
+    <strong class="stat-value">{{ stats.total_orders }}</strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Open Tickets</span>
+    <strong class="stat-value">{{ stats.open_tickets }}</strong>
+  </div>
+  <div class="stat-card {% if stats.delayed_shipments > 0 %}stat-warn{% endif %}">
+    <span class="stat-label">Delayed Shipments (&gt;7d)</span>
+    <strong class="stat-value">{{ stats.delayed_shipments }}</strong>
+  </div>
+  <div class="stat-card {% if stats.multi_ticket_customers > 0 %}stat-danger{% endif %}">
+    <span class="stat-label">Repeat Open-Ticket Customers</span>
+    <strong class="stat-value">{{ stats.multi_ticket_customers }}</strong>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Open Support Tickets ({{ tickets|length }})</h2>
+    <a href="{{ url_for('tickets') }}" class="text-link">View full queue &rarr;</a>
+  </div>
+
+  {% if tickets %}
+    <div class="ticket-list">
+      {% for item in tickets %}
+      <article class="card ticket-card {% if item.has_multiple_open_tickets or item.is_delayed %}card-flagged{% endif %}">
+        <div class="ticket-top">
+          <div>
+            <span class="ticket-id">{{ item.ticket.ticket_id }}</span>
+            <span class="channel-badge">{{ item.ticket.channel }}</span>
+            <strong class="customer-title">{{ item.customer_name }}</strong>
+            <span class="muted">({{ item.ticket.customer_phone }})</span>
+          </div>
+          <div class="flag-group">
+            {% if item.is_delayed %}
+              <span class="badge badge-delayed">Delayed Shipment (&gt;7 days)</span>
+            {% endif %}
+            {% if item.has_multiple_open_tickets %}
+              <span class="badge badge-multi">{{ item.open_ticket_count }} Open Tickets</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <p class="ticket-message">"{{ item.ticket.message }}"</p>
+
+        {% if item.latest_order %}
+        <div class="latest-order-box">
+          <div class="order-meta">
+            <span><strong>Latest Order:</strong> <a href="{{ url_for('search', q=item.latest_order.order_id) }}">{{ item.latest_order.order_id }}</a></span>
+            <span class="status-pill status-{{ item.latest_order.status }}">{{ item.latest_order.status }}</span>
+            <span><strong>Date:</strong> {{ item.latest_order.created_at[:10] }}</span>
+            <span><strong>Items:</strong> {{ item.latest_order['items'] }}</span>
+            <span><strong>Courier/AWB:</strong> {{ item.latest_order.courier or "Pending" }}{% if item.latest_order.awb %} ({{ item.latest_order.awb }}){% endif %}</span>
+          </div>
+        </div>
+        {% else %}
+        <p class="muted">No orders found for this phone number.</p>
+        {% endif %}
+
+        <div class="reply-box">
+          <label for="reply-{{ item.ticket.ticket_id }}">Suggested Reply (editable)</label>
+          <textarea id="reply-{{ item.ticket.ticket_id }}" rows="3" data-default="{{ item.suggested_reply }}">{{ item.suggested_reply }}</textarea>
+          <div class="reply-actions">
+            <button type="button" class="btn btn-secondary copy-reply-btn" data-target="reply-{{ item.ticket.ticket_id }}">Copy Reply</button>
+            <button type="button" class="btn btn-ghost reset-reply-btn" data-target="reply-{{ item.ticket.ticket_id }}">Reset</button>
+            <span class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">No open support tickets right now.</div>
+  {% endif %}
+</section>
+{% endblock %}

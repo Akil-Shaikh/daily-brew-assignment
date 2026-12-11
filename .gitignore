@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# SQLite databases & generated temp files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Part B runtime cache
+part_b_brew_buddy/.cache/
+part_b_brew_buddy/cache_store.json
+part_b_brew_buddy/chat_cache_store.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

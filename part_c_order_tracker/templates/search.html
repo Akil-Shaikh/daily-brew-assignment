@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Search Orders — Daily Brew Support{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Search Customer Orders</h1>
+    <p class="subtitle">Look up any customer by phone number, order ID, or AWB. All orders for that customer appear newest first.</p>
+  </div>
+</section>
+
+<section class="card search-panel">
+  <form action="{{ url_for('search') }}" method="get" class="search-form" role="search">
+    <input type="text" name="q" value="{{ query }}" placeholder="Enter phone (9876500011), order ID (DB10231), or AWB (DL883201)" aria-label="Search by phone, order ID, or AWB">
+    <button type="submit" class="btn btn-primary">Search Orders</button>
+  </form>
+  <div class="sample-queries">
+    <span class="muted">Try:</span>
+    <a href="{{ url_for('search', q='9876500011') }}">9876500011</a>
+    <a href="{{ url_for('search', q='DB10231') }}">DB10231</a>
+    <a href="{{ url_for('search', q='DL883355') }}">DL883355</a>
+  </div>
+</section>
+
+{% if not query %}
+  <div class="empty-state">Enter a customer phone number, order ID, or AWB above to view order history.</div>
+{% elif result and not result.orders %}
+  <div class="empty-state empty-warn">No orders found matching <strong>"{{ query }}"</strong>. Check the phone number, order ID, or AWB and try again.</div>
+{% elif result %}
+  <section class="card customer-summary">
+    <div>
+      <h2>{{ result.customer_name }}</h2>
+      <p class="muted">Phone: {{ result.customer_phone }} &bull; {{ result.orders|length }} order(s) found (newest first)</p>
+    </div>
+    <div class="flag-group">
+      {% if result.has_multiple_open_tickets %}
+        <span class="badge badge-multi">{{ result.open_ticket_count }} Open Tickets</span>
+      {% elif result.open_ticket_count == 1 %}
+        <span class="badge badge-neutral">1 Open Ticket</span>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="table-wrap">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Courier / AWB</th>
+          <th>Items</th>
+          <th>Pincode</th>
+          <th>Total</th>
+          <th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in result.orders %}
+        <tr class="{% if order.is_delayed %}row-delayed{% endif %}">
+          <td><strong>{{ order.order_id }}</strong></td>
+          <td>{{ order.created_at.replace('T', ' ') }}</td>
+          <td><span class="status-pill status-{{ order.status }}">{{ order.status }}</span></td>
+          <td>
+            {% if order.courier %}
+              {{ order.courier }}<br><span class="muted">{{ order.awb }}</span>
+            {% else %}
+              <span class="muted">Not dispatched</span>
+            {% endif %}
+          </td>
+          <td>{{ order['items'] }}</td>
+          <td>{{ order.pincode }}</td>
+          <td>&#8377;{{ order.total }}</td>
+          <td>
+            {% if order.is_delayed %}
+              <span class="badge badge-delayed">Delayed (&gt;7d)</span>
+            {% else %}
+              <span class="muted">Normal</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,3 @@
+id: kb-012
+topic: shipping-policy
+text: Standard shipping costs ₹49 for orders under ₹999 and is free for orders of ₹999 or more. Cash on Delivery (COD) is available on orders up to ₹3,000 across serviceable Indian pin codes.

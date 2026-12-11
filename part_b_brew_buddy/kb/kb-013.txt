@@ -1,0 +1,3 @@
+id: kb-013
+topic: refunds-returns
+text: Unopened coffee beans and instant coffee jars can be returned within 7 days of delivery if the seal is intact; opened packs cannot be returned. Cold brew bottles are perishable and non-returnable unless damaged, leaked, or spoiled on arrival.

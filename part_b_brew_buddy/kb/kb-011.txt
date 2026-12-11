@@ -1,0 +1,3 @@
+id: kb-011
+topic: offers-discounts
+text: First-time customers get 10% off with promo code WELCOME10. Orders above ₹999 qualify for free shipping automatically, and prepaid orders receive an extra 5% discount at checkout.
