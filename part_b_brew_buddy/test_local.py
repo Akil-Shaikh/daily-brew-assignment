@@ -37,6 +37,10 @@ def run_all_tests() -> None:
     # 4. Hinglish query handling
     h_hits = [e.id for e, _ in retriever.retrieve("cold brew kitne din chalega?", top_k=3)]
     assert "kb-001" in h_hits and "kb-015" in h_hits, f"Hinglish retrieval failed: {h_hits}"
+    h_shelf_hits = [e.id for e, _ in retriever.retrieve("coffee kab tak kharab nahi hogi", top_k=3)]
+    assert "kb-001" in h_shelf_hits and "kb-015" in h_shelf_hits, f"Hinglish shelf-life retrieval failed: {h_shelf_hits}"
+    h_spoiled_hits = [e.id for e, _ in retriever.retrieve("mera cold brew kharab aaya hai", top_k=3)]
+    assert "kb-013" in h_spoiled_hits or "kb-014" in h_spoiled_hits, f"Hinglish spoiled retrieval failed: {h_spoiled_hits}"
 
     # 5. Personal order-status detection (should trigger skip)
     should_skip = [

@@ -66,9 +66,24 @@ def load_kb_entries() -> list[KBEntry]:
 
 
 def expand_hinglish(query: str) -> str:
-    """Append English equivalents for common Hinglish tokens to help TF-IDF matching."""
-    tokens = re.findall(r"[a-zA-Z0-9]+", query.lower())
-    expansions = [HINGLISH_SYNONYMS[t] for t in tokens if t in HINGLISH_SYNONYMS]
+    """Append English equivalents for common Hinglish tokens and phrases to help TF-IDF matching."""
+    q_lower = query.lower()
+    expansions: list[str] = []
+
+    # Handle negated spoilage / shelf-life questions ("coffee kab tak kharab nahi hogi")
+    is_shelf_life_phrase = bool(
+        re.search(r"\b(kharab\s+nahi|kab\s+(?:tak|tab)\s+kharab)\b", q_lower)
+    )
+    if is_shelf_life_phrase:
+        expansions.append("shelf life fresh last storage days weeks months refrigerate")
+
+    tokens = re.findall(r"[a-zA-Z0-9]+", q_lower)
+    for t in tokens:
+        if t == "kharab" and is_shelf_life_phrase:
+            continue
+        if t in HINGLISH_SYNONYMS:
+            expansions.append(HINGLISH_SYNONYMS[t])
+
     if not expansions:
         return query
     return f"{query} {' '.join(expansions)}"
