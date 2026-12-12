@@ -114,13 +114,13 @@ Both versions were evaluated on the exact same **15 questions** (`eval/questions
 
 | Version | API Calls | Skipped / Cache Hits | Avg Input Tokens (Per Q / Per API Call) | Avg Output Tokens (Per Q / Per API Call) | Est. Cost / 1,000 Qs (₹) | Avg Latency (Per Q / Per API Call) | Good Answers |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** | 15 | 0 / 0 | 1,230.20 / 1,230.20 | 37.93 / 37.93 | **₹39.43** | 3.86s *(0.76s excl. Q1 429 retry)* / 3.86s | **15 / 15** |
-| **Optimized** | 11 | 4 / 0 | **194.00** *(-84.2%)* / 264.55 | 38.47 / 52.45 | **₹13.12** *(-66.7%)* | **0.68s** / 0.92s | **15 / 15** |
+| **Baseline** | 15 | 0 / 0 | 1,230.20 / 1,230.20 | 37.93 / 37.93 | **₹42.68** | 3.86s *(0.76s excl. Q1 429 retry)* / 3.86s | **15 / 15** |
+| **Optimized** | 11 | 4 / 0 | **194.00** *(-84.2%)* / 264.55 | 38.47 / 52.45 | **₹14.20** *(-66.7%)* | **0.68s** / 0.92s | **15 / 15** |
 
 ### Cost Formula & Pricing Assumptions
 - **Model:** `gemini-3.5-flash-lite` (standard paid rates: **$0.30 / 1M input tokens**, **$2.50 / 1M output tokens**).
-- **Exchange rate:** `1 USD = ₹85.00`.
-- **Formula per request:** `((input_tokens / 1,000,000) * 0.30 + (output_tokens / 1,000,000) * 2.50) * 85`
+- **Exchange rate:** `1 USD = ₹92.00`.
+- **Formula per request:** `((input_tokens / 1,000,000) * 0.30 + (output_tokens / 1,000,000) * 2.50) * 92`
 - **Cost per 1,000 questions:** `(sum of request costs / 15) * 1,000`
 - **Actual monetary spend:** `₹0` (executed on Google AI Studio Free Tier, 15 RPM limit).
 

@@ -20,7 +20,7 @@ MODEL_PRICING_USD_PER_1M = {
 }
 
 # Explicit USD to INR conversion rate used for cost-per-1,000-questions reporting
-USD_TO_INR = 85.0
+USD_TO_INR = 92.0
 
 KB_DIR = BASE_DIR / "kb"
 QUESTIONS_PATH = BASE_DIR / "eval" / "questions.txt"
